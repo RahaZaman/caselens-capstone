@@ -35,6 +35,14 @@ class ParsedEvidence:
         if value and not any(f.name == name for f in self.fields):
             self.fields.append(ParsedField(name, value, locator))
 
+    def add_accounts(self, text: str, locator: str) -> None:
+        """Keep every distinct bank account, not only the first: a second one may be the fraudulent one."""
+        from app.ingest.patterns import account_last4s
+
+        for value in account_last4s(text):
+            if not any(f.name == "bank_account_last4" and f.value == value for f in self.fields):
+                self.fields.append(ParsedField("bank_account_last4", value, locator))
+
     def to_parsed_json(self) -> dict[str, Any]:
         return {
             "fields": [f.__dict__ for f in self.fields],

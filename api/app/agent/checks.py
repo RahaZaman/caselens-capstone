@@ -127,27 +127,47 @@ def sender_domain(case_id: str, facts: Facts) -> dict[str, Any]:
                    observed=sender["value"], registered=registered)
 
 
-def bank_account_match(case_id: str, facts: Facts) -> dict[str, Any]:
-    """Invoice (or email) bank account last4 vs the VR account last4."""
+def observed_accounts(facts: Facts) -> list[dict[str, Any]]:
+    """Every bank account in the case, invoices before emails."""
+    found = [f for f in facts if f["name"] == "bank_account_last4"]
+    return sorted(found, key=lambda f: 0 if f.get("kind") == "pdf" else 1)
+
+
+def changed_accounts(facts: Facts) -> list[dict[str, Any]]:
+    """Accounts that differ from the registry, one per distinct value. Each needs its own approval."""
     vendor = find_vendor(facts)
-    acct = fact(facts, "bank_account_last4", ("pdf",)) or fact(facts, "bank_account_last4")
-    if acct is None:
+    if vendor is None:
+        return []
+    out: dict[str, dict[str, Any]] = {}
+    for f in observed_accounts(facts):
+        if f["value"] != vendor["account_last4"]:
+            out.setdefault(f["value"], f)
+    return list(out.values())
+
+
+def bank_account_match(case_id: str, facts: Facts) -> dict[str, Any]:
+    """Every account in the invoices and emails vs the VR account last4. One mismatch fails the check."""
+    vendor = find_vendor(facts)
+    accounts = observed_accounts(facts)
+    if not accounts:
         return _result("bank_account_match", "inconclusive", "No bank account found in the invoice or email.", [])
+    acct = accounts[0]
     if vendor is None:
         return _result("bank_account_match", "inconclusive", "Vendor not registered; no account on file to compare.", [cite(acct)],
                        observed=acct["value"])
+    registered = vendor["account_last4"]
     vr = {"evidence_id": "VR", "locator": f"row {vendor['row']}"}
-    if acct["value"] == vendor["account_last4"]:
-        email_acct = fact(facts, "bank_account_last4", ("eml",))
-        if email_acct and email_acct["value"] != acct["value"]:
-            return _result("bank_account_match", "fail",
-                           f"Email gives account ending {email_acct['value']}, invoice and registry give {acct['value']}.",
-                           [cite(email_acct), cite(acct), vr], observed=email_acct["value"], registered=vendor["account_last4"])
+    changed = changed_accounts(facts)
+    if not changed:
         return _result("bank_account_match", "pass", f"Account ending {acct['value']} matches the registry.", [cite(acct), vr],
-                       observed=acct["value"], registered=vendor["account_last4"])
-    return _result("bank_account_match", "fail",
-                   f"Invoice pays account ending {acct['value']}; registry has account ending {vendor['account_last4']}.",
-                   [cite(acct), vr], observed=acct["value"], registered=vendor["account_last4"])
+                       observed=acct["value"], registered=registered)
+    if len(changed) == 1:
+        source = "Invoice pays" if changed[0].get("kind") == "pdf" else "Email gives"
+        detail = f"{source} account ending {changed[0]['value']}; registry has account ending {registered}."
+    else:
+        detail = f"Evidence gives accounts ending {', '.join(f['value'] for f in changed)}; registry has account ending {registered}."
+    return _result("bank_account_match", "fail", detail, [*(cite(f) for f in changed), vr],
+                   observed=changed[0]["value"], registered=registered)
 
 
 def amount_history(case_id: str, facts: Facts) -> dict[str, Any]:

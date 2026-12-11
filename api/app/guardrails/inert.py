@@ -86,6 +86,9 @@ def mask_account_numbers(text: str) -> str:
             return m.group(0)
         return "****" + digits[-4:]
 
+    from app.ingest.patterns import IBAN, is_iban, last4
+
+    text = IBAN.sub(lambda m: "****" + (last4(m.group(0)) or "") if is_iban(m.group(0)) else m.group(0), text)
     return _LONG_NUMBER.sub(repl, text)
 
 

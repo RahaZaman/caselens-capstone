@@ -49,7 +49,7 @@ export default function EvidenceViewer({ caseId, evidenceId }: { caseId: string;
           </thead>
           <tbody>
             {detail.fields.map((f) => (
-              <tr key={`${f.name}|${f.locator}`} className="border-t border-slate-100">
+              <tr key={`${f.name}|${f.locator}|${f.value}`} className="border-t border-slate-100">
                 <td className="py-1 pr-3 text-slate-600">{f.name.replaceAll("_", " ")}</td>
                 <td className="py-1 pr-3 font-mono">{f.value}</td>
                 <td className="py-1 font-mono text-xs text-teal-800">{f.locator}</td>

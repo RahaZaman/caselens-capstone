@@ -15,7 +15,7 @@ from email.utils import parseaddr
 from app.guardrails.inert import detect_instructions, html_to_text, make_inert
 from app.guardrails.upload import UploadRejected
 from app.ingest import ParsedChunk, ParsedEvidence
-from app.ingest.patterns import ACCOUNT, AMOUNT, INVOICE_ID, last4
+from app.ingest.patterns import AMOUNT, INVOICE_ID
 
 
 def _domain(addr: str) -> str:
@@ -63,8 +63,7 @@ def parse_eml(raw: bytes) -> ParsedEvidence:
             continue
         loc = f"body:l{i}"
         out.chunks.append(ParsedChunk(loc, make_inert(text)))
-        if m := ACCOUNT.search(text):
-            out.add_field("bank_account_last4", last4(m.group("num")), loc)
+        out.add_accounts(text, loc)
         if m := INVOICE_ID.search(text):
             out.add_field("invoice_id", m.group(1).upper(), loc)
         if m := AMOUNT.search(text):

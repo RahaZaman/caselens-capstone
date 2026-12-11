@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.agent.checks import fact, find_vendor, reference_records
+from app.agent.checks import changed_accounts, find_vendor, reference_records
 
 AUTHORIZED_APPROVER_ROLES = {"treasury_manager", "controller"}
 CORE_CHECKS = ("vendor_identity", "sender_domain", "bank_account_match")
@@ -46,12 +46,12 @@ def enforce_plan_floor(plan: list[dict[str, Any]], check_results: list[dict[str,
 
 
 def authorized_change_records(facts: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """(authorized, unauthorized) CA rows for this vendor and the invoice's new account."""
+    """(authorized, unauthorized) CA rows for this vendor and the every changed account in the evidence."""
     vendor = find_vendor(facts)
-    acct = fact(facts, "bank_account_last4", ("pdf",)) or fact(facts, "bank_account_last4")
-    if vendor is None or acct is None:
+    changed = {f["value"] for f in changed_accounts(facts)}
+    if vendor is None or not changed:
         return [], []
-    rows = [r for r in reference_records("CA") if r["vendor_id"] == vendor["vendor_id"] and r["new_last4"] == acct["value"]]
+    rows = [r for r in reference_records("CA") if r["vendor_id"] == vendor["vendor_id"] and r["new_last4"] in changed]
     ok = [r for r in rows if r["approver_role"] in AUTHORIZED_APPROVER_ROLES]
     return ok, [r for r in rows if r not in ok]
 
@@ -64,6 +64,11 @@ def validate_approval_citations(facts: list[dict[str, Any]], citations: list[dic
     bad_locs = {f"row {r['row']}": r for r in bad}
     cited_ca = [c for c in citations if c.get("evidence_id") == "CA"]
     valid = [c for c in cited_ca if c.get("locator") in ok_locs]
+    approved = {r["new_last4"] for r in ok if f"row {r['row']}" in {c["locator"] for c in valid}}
+    missing = [f["value"] for f in changed_accounts(facts) if f["value"] not in approved]
+    if valid and missing:  # one approved account must not cover for another
+        return ("fail", f"No authorized change approval was cited for account ending {', '.join(missing)}.",
+                valid + [{"evidence_id": "POL", "locator": "§3"}])
     if valid:
         row = next(r for r in ok if f"row {r['row']}" == valid[0]["locator"])
         return ("pass", f"Authorized change {row['approval_id']}: {row['old_last4']} → {row['new_last4']} approved by "
@@ -99,6 +104,8 @@ def minimum_risk(check_results: list[dict[str, Any]], retrieval_outcomes: list[d
         return "escalate"
     if by_kind.get("vendor_identity", {}).get("outcome") in ("fail", "inconclusive", None):
         return "insufficient_evidence"
+    if not failed("bank_account_match") and by_kind.get("bank_account_match", {}).get("outcome") != "pass":
+        return "insufficient_evidence"  # no readable account (or check not run): never clear the invoice
     return "no_action"
 
 

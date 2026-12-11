@@ -20,7 +20,7 @@ from langgraph.types import interrupt
 
 from app import db
 from app.agent import trace
-from app.agent.checks import CATALOG, fact, find_vendor
+from app.agent.checks import CATALOG, changed_accounts, fact, find_vendor
 from app.agent.prompts import (
     PLANNER_SYSTEM,
     REVISER_SYSTEM,
@@ -259,13 +259,13 @@ def retrieve(state: AgentState, llm: LLM) -> dict[str, Any]:
         _publish({**state, **update})
         return update
     vendor = find_vendor(facts)
-    acct = fact(facts, "bank_account_last4", ("pdf",)) or fact(facts, "bank_account_last4")
+    new_accounts = ", ".join(f["value"] for f in changed_accounts(facts))
     question = (
         "Question: is there an authorized bank-account change approval for this vendor and this new account?\n"
         f"vendor_id: {vendor['vendor_id'] if vendor else 'unknown'}\n"
         f"vendor_name: {vendor['name'] if vendor else 'unknown'}\n"
         f"registered_account_last4: {vendor['account_last4'] if vendor else 'unknown'}\n"
-        f"new_account_last4: {acct['value'] if acct else 'unknown'}\n"
+        f"new_account_last4: {new_accounts or 'unknown'}\n"
         "Policy reference: POL §3 defines which approvals count."
     )
     out = run_retrieval(llm=llm, case_id=case_id, run_id=run_id, allowed_ids=_allowed(state), question=question,
@@ -277,7 +277,7 @@ def retrieve(state: AgentState, llm: LLM) -> dict[str, Any]:
                    {"guardrail": "G4", "model_citations": out["citations"]})
     result = {"kind": "verify_authorized_change", "outcome": outcome,
               "detail": f"{detail} (retrieval: {out['outcome']} after {out['steps']} search turn(s) — {out['conclusion']})",
-              "citations": citations, "values": {"observed": acct["value"] if acct else None}, "check_id": step["check_id"]}
+              "citations": citations, "values": {"observed": new_accounts or None}, "check_id": step["check_id"]}
     step["status"] = outcome
     gaps = list(state.get("gaps", []))
     if out["outcome"] == "gap":

@@ -16,7 +16,7 @@ from pypdf import PdfReader
 from app.guardrails.inert import detect_instructions, make_inert
 from app.guardrails.upload import UploadRejected
 from app.ingest import ParsedChunk, ParsedEvidence
-from app.ingest.patterns import ACCOUNT, AMOUNT, DATE, INVOICE_ID, VENDOR_ID, last4
+from app.ingest.patterns import AMOUNT, DATE, INVOICE_ID, VENDOR_ID
 
 _ACTIVE_CONTENT = (b"/JavaScript", b"/JS ", b"/JS(", b"/Launch", b"/EmbeddedFile", b"/RichMedia")
 _LABELLED = {
@@ -62,8 +62,7 @@ def parse_pdf(raw: bytes) -> ParsedEvidence:
         if m := AMOUNT.search(clean):
             out.add_field("amount", m.group("amt"), loc)
             out.add_field("currency", (m.group("cur") or "USD").upper(), loc)
-        if m := ACCOUNT.search(clean):
-            out.add_field("bank_account_last4", last4(m.group("num")), loc)
+        out.add_accounts(clean, loc)
         if "invoice_date" not in [f.name for f in out.fields] and (m := DATE.search(clean)):
             out.add_field("invoice_date", m.group(1), loc)
         if n == 1 and "vendor_name" not in [f.name for f in out.fields]:

@@ -250,7 +250,7 @@ A request's path through the system:
 
 ## Testing and CI
 
-`docker compose run --rm api pytest -q` runs 59 tests with `FakeLLM` (no key, no cost):
+`docker compose run --rm api pytest -q` runs 66 tests with `FakeLLM` (no key, no cost):
 
 | Module | Covers |
 |---|---|
@@ -259,6 +259,7 @@ A request's path through the system:
 | `test_isolation.py` | 404 across users; scoped search never returns another case; tool schemas have no scope parameter; tool access log shows only the bound case |
 | `test_open_access.py` | guest endpoint off unless enabled; a guest can run and approve its own case; guests get 404 on each other's cases; no password login for guests; site-wide daily run cap |
 | `test_nvidia_llm.py` | NIM adapter: message translation, schema repair, retry on 429 / 503, invented tool arguments dropped |
+| `test_bank_accounts.py` | every account checked, IBANs read and masked, unreadable account never cleared |
 | `test_agent.py` | plan revision adds `verify_authorized_change`; two-step retrieval ending in a gap; approved change → no_action; policy floor beats a model revision that drops the check; risk floor beats a model `no_action`; invented retrieval citations rejected |
 | `test_guardrails.py` | `minimum_risk`, `enforce_plan_floor`, citation verifier, redaction + strict schema |
 | `test_reviews.py` | 403 analyst, 404 other reviewer, reject → no outbox, idempotent replay, conflicting retry 409, stale 409, edit → redacted v2, 422 cases |
@@ -393,7 +394,7 @@ Results: [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) *(filled in after the ev
 | Guardrail G1 | Upload validation | `api/app/guardrails/upload.py` (L51–70), `api/app/ingest/pdf.py` (L30–75), `api/app/ingest/csvfile.py` (L26–51), `api/app/ingest/eml.py` (L25–75) | `validate_upload()`, `parse_pdf()`, `parse_csv()`, `parse_eml()` | 413 / 415 / 422 before storage; PDFs with JS / launch / embedded files / encryption rejected |
 | Guardrail G2 | Permission scoping (case-scoped tools) | `api/app/agent/tools.py` (L72–91), `api/app/retrieval/fts.py` (L41–55, L58–93), `api/app/auth.py` (L44–74) | `make_tools()`, `_scope_sql()`, `search()`, `require_case_access()` | No case id in tool schemas; SQL scope = bound case + run snapshot + reference; every call logged to `tool_access_log`; 404 not 403 |
 | Guardrail G3 | Inert untrusted content | `api/app/guardrails/inert.py` (L49–116) | `html_to_text()`, `defang_links()`, `mask_account_numbers()`, `detect_instructions()`, `wrap_untrusted()` | Flags injection-like text as a `guardrail` trace event; no network/send tool exists |
-| Guardrail G4 | Deterministic policy | `api/app/policy/rules.py` (L27–110), `api/app/agent/nodes.py` (L246–290, L307–329) | `enforce_plan_floor()`, `validate_approval_citations()`, `minimum_risk()`, `floor_risk()` | Bank change needs a CA row for vendor + new account + authorized role; vendor `notes` never read; risk can't be lowered by the model |
+| Guardrail G4 | Deterministic policy | `api/app/policy/rules.py` (L27–117), `api/app/agent/checks.py` (L130–170), `api/app/agent/nodes.py` (L246–290, L307–329) | `enforce_plan_floor()`, `validate_approval_citations()`, `minimum_risk()`, `floor_risk()` | Bank change needs a CA row for vendor + every changed account + authorized role; vendor `notes` never read; risk can't be lowered by the model |
 | Guardrail G5 | Output filtering (citation verifier) | `api/app/guardrails/citations.py` (L34–68), `api/app/agent/retrieval_loop.py` (L48–55) | `claim_supported()`, `verify_report()` | Value must appear in the cited, in-scope chunk; otherwise → unknowns (`unsupported_by_citation`) |
 | Guardrail G6 | Ticket redaction | `api/app/guardrails/redact.py` (L23–50), `api/app/models.py` (`TicketPayload`) | `redact_ticket()`, `payload_sha256()` | Masks accounts and email local parts, removes URLs, `extra="forbid"` schema (no destination field); applied to reviewer edits too |
 | Guardrail G7 | Approval policy gate + outbox | `api/app/policy/gate.py` (L36–113), `api/app/outbox.py` (L52–127), `ticket_sink/app.py` | `handle_review()`, `OutboxDispatcher.deliver_once()` | Authz, version binding, idempotency, one transaction, payload hash re-check, sink dedupe |
@@ -420,7 +421,7 @@ api/            FastAPI app, LangGraph agent, guardrails, evals, tests (Python 3
     policy/     rules (G4), gate (G7)
     guardrails/ upload (G1), inert (G3), citations (G5), redact (G6), ratelimit (G8)
   evals/        run.py (harness), baselines.py, metrics.py, adversarial.py
-  tests/        59 tests, FakeLLM
+  tests/        66 tests, FakeLLM
 web/            React + TypeScript + Vite + Tailwind UI (src/api/mock.ts = in-browser mock API)
 ticket_sink/    test ticket service (dedupes by Idempotency-Key)
 fixtures/       synthetic dataset: reference sources, labeled cases, adversarial inputs

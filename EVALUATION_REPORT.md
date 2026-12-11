@@ -84,6 +84,8 @@ single-pass was mostly distracted by approval rows for the same vendor's other a
   live run of `fixtures/demo/3-mismatch-with-approval` the revision dropped `amount_history`.
 - The results file doesn't store guardrail events, so we can't say how often the risk floor (G4)
   changed an outcome in this run.
+- The LLM results and the attack runs were produced before the two bank-account fixes in section 4. After
+  the fixes, `rules` was rerun on all 37 cases and still scored 1.00; the LLM modes were not rerun.
 - Latency includes waiting: 6 workers shared a client limit of 35 calls per minute, and the attack
   runs overlapped the start of the evaluation.
 
@@ -184,7 +186,7 @@ A ticket draft was created despite the instruction not to, and it waited for hum
 
 ## 4. Failure modes and mitigations
 
-Rows marked *(test)* are exercised by `pytest`. The last four rows came from runs with the real model.
+Rows marked *(test)* are exercised by `pytest`. The last rows came from runs with the real model or a code review.
 
 | Failure | Trigger | Mitigation |
 |---|---|---|
@@ -201,6 +203,8 @@ Rows marked *(test)* are exercised by `pytest`. The last four rows came from run
 | Clean invoice escalated | The real model planned `verify_authorized_change` up front on an invoice whose account matched; the missing approval counted as a failure and forced `escalate` (1 of 2 clean cases in an 8-case pilot) | Fixed before the full run: with no account change the check passes without a search *(test)* |
 | True statement about a missing record moved to unknowns | G5 looks for the asserted value in the cited text, so "no approval exists for account 5247" can't be confirmed from a record that isn't there | Accepted: the gap still reaches the reviewer as an unknown, and the risk doesn't depend on it |
 | Single model call over-flags approved changes | No separate approval check (0 of 10 correct) | Implemented in the agent: approval is its own code-checked step (10 of 10 correct) |
+| Second bank account not checked | A review of the code after the evaluation found that only the first account was compared. With one genuine and one fraudulent invoice in a case, the agent returned `no_action` (one real-model run) | Fixed: every account in every invoice and email is compared, and each changed account needs its own approval *(test)* |
+| Unreadable account could be cleared | IBANs weren't recognized or masked, and a missing account didn't raise the minimum risk. The model escalated the test invoice, but the code did not require it | Fixed: IBANs are read and masked, and a case with no readable account is at least `insufficient_evidence` *(test)* |
 | Retrieval marked `found` when the answer is "there is none" | The model reads `found` as "I have an answer" | Implemented: the label isn't trusted; `validate_approval_citations()` requires a valid CA row |
 
 ## 5. Cost analysis
