@@ -10,14 +10,6 @@ retrieves targeted evidence until the question is settled (or an explicit gap is
 writes a report in which every claim cites a source location. A human reviewer then edits,
 rejects or approves a redacted ticket; only an approved version is sent to the test ticket service.
 
-> Example output: *"The invoice lists account ending 9942 (E2, p. 1); the approved vendor record
-> lists 4821 (VR, row 4). No approval for this change was found."*
-
-> **Status (2026-12-10):** backend, agent, guardrails, frontend, tests (59 passing), CI and the
-> eval/adversarial harnesses are implemented. The app is deployed on Google Cloud Run and also runs
-> locally with Docker Compose. The evaluation and the four adversarial runs used the real model on
-> NVIDIA NIM; results are in `EVALUATION_REPORT.md`.
-
 ---
 
 ## Contents
@@ -109,7 +101,7 @@ What the model decides and what code decides:
 
 | # | Feature (course menu) | What the demo shows |
 |---|---|---|
-| 1 | **Multi-step planning with self-correction** | A normal invoice passes the planned checks. A mismatched payee fails `bank_account_match`; the trace shows a plan revision inserting `verify_authorized_change`. Policy code guarantees that check can't be dropped. |
+| 1 | **Multi-step planning with self-correction** | A normal invoice passes the planned checks. A mismatched payee fails `bank_account_match`; the trace shows a recorded plan revision, which can add or drop checks (in `fixtures/demo/3-mismatch-with-approval` the model dropped `amount_history`). If `verify_authorized_change` isn't already planned, it is added. Policy code guarantees that check can't be dropped. |
 | 2 | **Agentic RAG with iterative retrieval** | A first lookup can't resolve the change; the agent judges the result insufficient, issues a targeted query against the change-approvals log, and ends with a cited conclusion or an explicit evidence gap. |
 | 3 | **Human-in-the-loop approval** | Ticket v1 → reviewer edits → v2. Zero submissions until v2 is approved; one receipt after a retry with the same Idempotency-Key. A rejection sends nothing. A pending review survives `docker compose down && up`. |
 
@@ -458,16 +450,6 @@ PROCESS_LOG.md  individual process log
 - More limitations and failure modes: `EVALUATION_REPORT.md` §4.
 
 ---
-
-## Deliverables
-
-| # | Deliverable | Location |
-|---|---|---|
-| 1 | Source + README (this file) with capability map | repository |
-| 2 | Demo video (5–10 min MP4) | Brightspace |
-| 3 | Technical presentation (≥10 slides) | Brightspace (PDF export of the slide deck) |
-| 4 | Evaluation report | `EVALUATION_REPORT.md` |
-| 5 | Process log | `PROCESS_LOG.md` |
 
 Frameworks and libraries are attributed by import. Code adapted from external sources carries a
 `# Adapted from <URL> — <rationale>` comment and is listed in `PROCESS_LOG.md`.

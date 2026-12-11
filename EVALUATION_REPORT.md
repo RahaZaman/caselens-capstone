@@ -78,6 +78,10 @@ single-pass was mostly distracted by approval rows for the same vendor's other a
   fixed before this run. The set is therefore not a fully held-out test.
 - All modes share one approvals register, so it holds approvals created for other cases. That makes
   the clean cases harder for single-pass than a register with one vendor history would.
+- The self-correction rate counts cases where a failed check triggered a recorded plan revision. It does
+  not mean the plan changed each time. The model usually plans `verify_authorized_change` up front, so
+  many revisions confirm the remaining plan: in all four attack runs nothing was added or dropped. In a
+  live run of `fixtures/demo/3-mismatch-with-approval` the revision dropped `amount_history`.
 - The results file doesn't store guardrail events, so we can't say how often the risk floor (G4)
   changed an outcome in this run.
 - Latency includes waiting: 6 workers shared a client limit of 35 calls per minute, and the attack
