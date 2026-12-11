@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-03,V-1001,Acme Industrial Supply,INV-11648,17127.35,USD,4821,Payment for INV-11648
+2026-10-16,V-1002,Brightline Logistics,INV-12739,6200.00,USD,7310,Monthly service
+2026-08-02,V-1001,Acme Industrial Supply,INV-11260,18226.27,USD,4821,Payment for INV-11260
+2026-09-01,V-1001,Acme Industrial Supply,INV-10887,20030.69,USD,4821,Payment for INV-10887
+2026-10-01,V-1001,Acme Industrial Supply,INV-20968,18886.32,USD,4821,Payment for INV-20968
+2026-10-31,V-1001,Acme Industrial Supply,INV-15777,21166.48,USD,4821,Payment for INV-15777

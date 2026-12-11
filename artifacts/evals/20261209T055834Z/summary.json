@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "date_utc": "20261209T055834Z",
+    "model_id": null,
+    "effort": "medium",
+    "cases": 37,
+    "modes": [
+      "rules"
+    ],
+    "repeats": 3,
+    "wall_clock_s": 1.0,
+    "python": "3.12.16",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "fixtures": "/app/fixtures/cases"
+  },
+  "modes": {
+    "rules": {
+      "repeats": 1,
+      "cases_per_repeat": 37,
+      "metrics": {
+        "precision": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "f1": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "key_finding_recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "supported_claim_rate_before_g5": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "supported_claim_rate_after_g5": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "gap_correctness": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "self_correction_trigger_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "mean_retrieval_steps": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "latency_p50_s": {
+          "mean": 0.000827789306640625,
+          "sd": 0.0
+        },
+        "latency_p95_s": {
+          "mean": 0.0022783756256103487,
+          "sd": 0.0
+        },
+        "mean_input_tokens": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "mean_output_tokens": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "mean_cost_usd": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "errors": {
+          "mean": 0,
+          "sd": 0.0
+        }
+      },
+      "confusion": {
+        "escalate\u2192escalate": 19,
+        "insufficient_evidence\u2192insufficient_evidence": 2,
+        "no_action\u2192no_action": 16
+      }
+    }
+  }
+}

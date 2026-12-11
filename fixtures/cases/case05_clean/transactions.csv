@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-11,V-1002,Brightline Logistics,INV-15953,6521.19,USD,7310,Payment for INV-15953
+2026-09-24,V-1003,Cedar Office Products,INV-18429,2350.00,USD,1937,Monthly service
+2026-07-11,V-1002,Brightline Logistics,INV-11834,6311.29,USD,7310,Payment for INV-11834
+2026-08-10,V-1002,Brightline Logistics,INV-19880,6839.50,USD,7310,Payment for INV-19880
+2026-09-09,V-1002,Brightline Logistics,INV-16304,5588.25,USD,7310,Payment for INV-16304
+2026-10-09,V-1002,Brightline Logistics,INV-19634,5751.39,USD,7310,Payment for INV-19634

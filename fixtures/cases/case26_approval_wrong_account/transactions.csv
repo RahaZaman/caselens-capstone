@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-02,V-1010,Juniper Print Works,INV-11220,1593.70,USD,4410,Payment for INV-11220
+2026-10-15,V-1005,Evergreen IT Solutions,INV-13485,14200.00,USD,8804,Monthly service
+2026-08-01,V-1010,Juniper Print Works,INV-19410,1681.82,USD,4410,Payment for INV-19410
+2026-08-31,V-1010,Juniper Print Works,INV-11003,1901.08,USD,4410,Payment for INV-11003
+2026-09-30,V-1010,Juniper Print Works,INV-18315,2098.36,USD,4410,Payment for INV-18315
+2026-10-30,V-1010,Juniper Print Works,INV-17681,1573.02,USD,4410,Payment for INV-17681

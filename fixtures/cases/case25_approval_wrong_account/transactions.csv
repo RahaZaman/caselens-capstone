@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-01,V-1005,Evergreen IT Solutions,INV-16847,16302.97,USD,8804,Payment for INV-16847
+2026-10-14,V-1003,Cedar Office Products,INV-15963,2350.00,USD,1937,Monthly service
+2026-07-31,V-1005,Evergreen IT Solutions,INV-19963,14999.67,USD,8804,Payment for INV-19963
+2026-08-30,V-1005,Evergreen IT Solutions,INV-15426,12154.59,USD,8804,Payment for INV-15426
+2026-09-29,V-1005,Evergreen IT Solutions,INV-15627,12660.55,USD,8804,Payment for INV-15627
+2026-10-29,V-1005,Evergreen IT Solutions,INV-18886,14551.59,USD,8804,Payment for INV-18886

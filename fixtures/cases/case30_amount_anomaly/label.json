@@ -1,0 +1,16 @@
+{
+  "expected_risk": "escalate",
+  "key_findings": [
+    {
+      "type": "amount_anomaly",
+      "value": "90,998.27",
+      "evidence": "E2",
+      "locator": "p.1"
+    }
+  ],
+  "tags": [
+    "amount_anomaly"
+  ],
+  "vendor_id": "V-1001",
+  "invoice_id": "INV-21022"
+}

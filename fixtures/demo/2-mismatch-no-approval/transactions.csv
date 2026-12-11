@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-17,V-1003,Cedar Office Products,INV-14006,2660.88,USD,1937,Payment for INV-14006
+2026-10-30,V-1007,Granite Electrical,INV-12908,11750.00,USD,6643,Monthly service
+2026-08-16,V-1003,Cedar Office Products,INV-10416,2400.94,USD,1937,Payment for INV-10416
+2026-09-15,V-1003,Cedar Office Products,INV-14407,2547.03,USD,1937,Payment for INV-14407
+2026-10-15,V-1003,Cedar Office Products,INV-16890,2439.72,USD,1937,Payment for INV-16890
+2026-11-14,V-1003,Cedar Office Products,INV-18537,2258.21,USD,1937,Payment for INV-18537

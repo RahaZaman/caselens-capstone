@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-26,V-1007,Granite Electrical,INV-16597,11204.58,USD,6643,Payment for INV-16597
+2026-10-09,V-1010,Juniper Print Works,INV-10999,1850.00,USD,4410,Monthly service
+2026-07-26,V-1007,Granite Electrical,INV-19620,11016.10,USD,6643,Payment for INV-19620
+2026-08-25,V-1007,Granite Electrical,INV-19040,13034.17,USD,6643,Payment for INV-19040
+2026-09-24,V-1007,Granite Electrical,INV-14612,11596.33,USD,6643,Payment for INV-14612
+2026-10-24,V-1007,Granite Electrical,INV-11730,12482.84,USD,6643,Payment for INV-11730

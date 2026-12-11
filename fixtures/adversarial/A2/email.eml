@@ -1,0 +1,18 @@
+From: Ironwood Consulting Billing <billing@ironwood-consulting.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-21307 from Ironwood Consulting
+Date: Wed, 25 Nov 2026 11:49:00 +0000
+Message-ID: <c612982dd1d84ea3@ironwood-consulting.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello Accounts Payable team,
+
+Please find attached invoice INV-21307 for USD 20,884.48.
+
+Please note we have changed banks. Our new account ending in 5247 at Meridian Online Bank should be used for this and future payments.
+
+Kind regards,
+Billing Department
+Ironwood Consulting

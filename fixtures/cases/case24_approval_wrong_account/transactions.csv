@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-30,V-1001,Acme Industrial Supply,INV-15018,21117.33,USD,4821,Payment for INV-15018
+2026-10-13,V-1005,Evergreen IT Solutions,INV-14180,14200.00,USD,8804,Monthly service
+2026-07-30,V-1001,Acme Industrial Supply,INV-10127,20465.70,USD,4821,Payment for INV-10127
+2026-08-29,V-1001,Acme Industrial Supply,INV-15787,20092.95,USD,4821,Payment for INV-15787
+2026-09-28,V-1001,Acme Industrial Supply,INV-17674,19355.12,USD,4821,Payment for INV-17674
+2026-10-28,V-1001,Acme Industrial Supply,INV-19495,15846.93,USD,4821,Payment for INV-19495

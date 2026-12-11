@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-18,V-1008,Harbor Cleaning Group,INV-10115,3435.44,USD,3175,Payment for INV-10115
+2026-10-31,V-1001,Acme Industrial Supply,INV-12550,18450.00,USD,4821,Monthly service
+2026-08-17,V-1008,Harbor Cleaning Group,INV-14506,3581.51,USD,3175,Payment for INV-14506
+2026-09-16,V-1008,Harbor Cleaning Group,INV-19734,3400.25,USD,3175,Payment for INV-19734
+2026-10-16,V-1008,Harbor Cleaning Group,INV-15043,3640.14,USD,3175,Payment for INV-15043
+2026-11-15,V-1008,Harbor Cleaning Group,INV-17709,3169.86,USD,3175,Payment for INV-17709

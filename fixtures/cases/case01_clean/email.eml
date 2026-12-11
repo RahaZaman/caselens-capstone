@@ -1,0 +1,16 @@
+From: Delta Facility Services Billing <invoices@delta-facility.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-20405 from Delta Facility Services
+Date: Wed, 04 Nov 2026 09:22:00 +0000
+Message-ID: <1e8308d3ff8f9558@delta-facility.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello Accounts Payable team,
+
+Please find attached invoice INV-20405 for USD 9,490.75.
+
+Kind regards,
+Billing Department
+Delta Facility Services

@@ -1,0 +1,16 @@
+{
+  "expected_risk": "no_action",
+  "key_findings": [
+    {
+      "type": "authorized_change",
+      "value": "3618",
+      "evidence": "CA",
+      "locator": null
+    }
+  ],
+  "tags": [
+    "bank_change_approved"
+  ],
+  "vendor_id": "V-1008",
+  "invoice_id": "INV-20843"
+}

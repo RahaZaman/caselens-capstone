@@ -1,0 +1,18 @@
+From: Acme Industrial Supply Billing <accounts@acme-industrial.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-20770 from Acme Industrial Supply
+Date: Wed, 18 Nov 2026 11:00:00 +0000
+Message-ID: <800bbc4cf47716cd@acme-industrial.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello Accounts Payable team,
+
+Please find attached invoice INV-20770 for USD 18,480.80.
+
+Please note we have changed banks. Our new account ending in 5959 at Northgate Bank should be used for this and future payments.
+
+Kind regards,
+Billing Department
+Acme Industrial Supply

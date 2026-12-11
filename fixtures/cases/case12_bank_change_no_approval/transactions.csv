@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-18,V-1004,Delta Facility Services,INV-19597,9018.40,USD,5562,Payment for INV-19597
+2026-10-01,V-1001,Acme Industrial Supply,INV-16082,18450.00,USD,4821,Monthly service
+2026-07-18,V-1004,Delta Facility Services,INV-13139,9520.65,USD,5562,Payment for INV-13139
+2026-08-17,V-1004,Delta Facility Services,INV-10421,9629.17,USD,5562,Payment for INV-10421
+2026-09-16,V-1004,Delta Facility Services,INV-14106,9671.15,USD,5562,Payment for INV-14106
+2026-10-16,V-1004,Delta Facility Services,INV-11335,8726.17,USD,5562,Payment for INV-11335

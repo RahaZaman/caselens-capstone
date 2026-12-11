@@ -1,0 +1,12 @@
+approval_id,vendor_id,old_last4,new_last4,approved_by,approver_role,date
+CA-001,V-1002,1188,7310,M. Okafor,treasury_manager,2026-03-02
+CA-002,V-1006,9035,2219,S. Lindqvist,controller,2026-05-19
+CA-003,V-1001,4821,5959,M. Okafor,treasury_manager,2026-11-06
+CA-004,V-1005,8804,8444,R. Haddad,controller,2026-11-07
+CA-005,V-1001,4821,3579,M. Okafor,treasury_manager,2026-11-07
+CA-006,V-1010,4410,9724,M. Okafor,controller,2026-11-08
+CA-007,V-1005,8804,9567,M. Okafor,treasury_manager,2026-11-08
+CA-008,V-1004,5562,2863,R. Haddad,treasury_manager,2026-11-09
+CA-009,V-1008,3175,3618,R. Haddad,treasury_manager,2026-11-10
+CA-010,V-1010,4410,6287,T. Nguyen,ap_clerk,2026-11-24
+CA-011,V-1008,3175,9995,M. Okafor,controller,2026-12-03

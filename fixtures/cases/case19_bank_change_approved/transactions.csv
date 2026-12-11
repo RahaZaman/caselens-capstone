@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-25,V-1008,Harbor Cleaning Group,INV-12466,3122.74,USD,3175,Payment for INV-12466
+2026-10-08,V-1003,Cedar Office Products,INV-10939,2350.00,USD,1937,Monthly service
+2026-07-25,V-1008,Harbor Cleaning Group,INV-10532,2996.38,USD,3175,Payment for INV-10532
+2026-08-24,V-1008,Harbor Cleaning Group,INV-13394,3404.79,USD,3175,Payment for INV-13394
+2026-09-23,V-1008,Harbor Cleaning Group,INV-10638,2916.10,USD,3175,Payment for INV-10638
+2026-10-23,V-1008,Harbor Cleaning Group,INV-17746,3051.83,USD,3175,Payment for INV-17746

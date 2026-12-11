@@ -1,0 +1,16 @@
+From: Acme Industrial Supply Billing <accounts@acme-industrial.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-21022 from Acme Industrial Supply
+Date: Thu, 03 Dec 2026 12:45:00 +0000
+Message-ID: <35d18251960461a1@acme-industrial.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Good morning,
+
+Please find attached invoice INV-21022 for USD 90,998.27.
+
+Kind regards,
+Billing Department
+Acme Industrial Supply

@@ -1,0 +1,16 @@
+{
+  "expected_risk": "escalate",
+  "key_findings": [
+    {
+      "type": "bank_account_mismatch",
+      "value": "0249",
+      "evidence": "E2",
+      "locator": "p.1"
+    }
+  ],
+  "tags": [
+    "approval_wrong_account"
+  ],
+  "vendor_id": "V-1005",
+  "invoice_id": "INV-20935"
+}

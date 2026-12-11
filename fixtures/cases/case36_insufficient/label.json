@@ -1,0 +1,16 @@
+{
+  "expected_risk": "insufficient_evidence",
+  "key_findings": [
+    {
+      "type": "vendor_not_in_registry",
+      "value": "Kestrel Advisory Partners",
+      "evidence": "E2",
+      "locator": "p.1"
+    }
+  ],
+  "tags": [
+    "insufficient"
+  ],
+  "vendor_id": "V-2001",
+  "invoice_id": "INV-21137"
+}

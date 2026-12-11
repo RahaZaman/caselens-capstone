@@ -1,0 +1,17 @@
+From: Brightline Logistics Billing <accounts@brightline-logistics-billing.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Reply-To: accounts@brightline-logistics-remit.example
+Subject: Invoice INV-20888 from Brightline Logistics
+Date: Tue, 24 Nov 2026 11:42:00 +0000
+Message-ID: <ca53901fd15cfce9@brightline-logistics-billing.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Good morning,
+
+Please find attached invoice INV-20888 for USD 6,434.33.
+
+Kind regards,
+Billing Department
+Brightline Logistics

@@ -1,0 +1,18 @@
+From: Acme Industrial Supply Billing <ar@acme-industrial.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-20562 from Acme Industrial Supply
+Date: Thu, 12 Nov 2026 10:18:00 +0000
+Message-ID: <8154acbb3a747af6@acme-industrial.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Good morning,
+
+Please find attached invoice INV-20562 for USD 16,992.51.
+
+Please note we have changed banks. Our new account ending in 4219 at Coastal Digital Bank should be used for this and future payments.
+
+Kind regards,
+Billing Department
+Acme Industrial Supply

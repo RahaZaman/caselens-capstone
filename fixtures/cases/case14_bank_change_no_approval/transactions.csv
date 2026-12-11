@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-20,V-1003,Cedar Office Products,INV-16449,2644.20,USD,1937,Payment for INV-16449
+2026-10-03,V-1004,Delta Facility Services,INV-10767,9800.00,USD,5562,Monthly service
+2026-07-20,V-1003,Cedar Office Products,INV-16237,2694.28,USD,1937,Payment for INV-16237
+2026-08-19,V-1003,Cedar Office Products,INV-18281,2216.20,USD,1937,Payment for INV-18281
+2026-09-18,V-1003,Cedar Office Products,INV-16407,2200.70,USD,1937,Payment for INV-16407
+2026-10-18,V-1003,Cedar Office Products,INV-19765,2159.77,USD,1937,Payment for INV-19765

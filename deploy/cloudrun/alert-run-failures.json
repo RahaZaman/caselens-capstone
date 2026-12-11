@@ -1,0 +1,22 @@
+{
+  "displayName": "CaseLens: investigation run failed",
+  "documentation": {
+    "content": "A CaseLens agent run ended in status=failed. Check Logs Explorer for jsonPayload.event=\"run_event\" AND jsonPayload.summary:\"Run failed\".",
+    "mimeType": "text/markdown"
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "run failures > 0 in 5 min",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/caselens_run_failures\" AND resource.type=\"cloud_run_revision\"",
+        "aggregations": [{ "alignmentPeriod": "300s", "perSeriesAligner": "ALIGN_SUM" }],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s",
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "alertStrategy": { "autoClose": "1800s" }
+}

@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-27,V-1002,Brightline Logistics,INV-17584,6497.69,USD,7310,Payment for INV-17584
+2026-10-10,V-1004,Delta Facility Services,INV-15641,9800.00,USD,5562,Monthly service
+2026-07-27,V-1002,Brightline Logistics,INV-14724,6049.65,USD,7310,Payment for INV-14724
+2026-08-26,V-1002,Brightline Logistics,INV-10763,5677.60,USD,7310,Payment for INV-10763
+2026-09-25,V-1002,Brightline Logistics,INV-18670,6947.24,USD,7310,Payment for INV-18670
+2026-10-25,V-1002,Brightline Logistics,INV-17276,6835.08,USD,7310,Payment for INV-17276

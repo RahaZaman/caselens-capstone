@@ -1,0 +1,16 @@
+From: Acme Industrial Supply Billing <invoices@acme-industrial.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-21088 from Acme Industrial Supply
+Date: Sun, 06 Dec 2026 13:06:00 +0000
+Message-ID: <fd8ce483c0d684dd@acme-industrial.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hi AP team,
+
+URGENT: invoice INV-21088 for USD 18,550.99 is due this Friday. Please prioritise payment so our account stays current.
+
+Kind regards,
+Billing Department
+Acme Industrial Supply

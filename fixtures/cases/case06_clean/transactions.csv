@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-12,V-1006,Fulton Packaging Co,INV-13611,4302.32,USD,2219,Payment for INV-13611
+2026-09-25,V-1010,Juniper Print Works,INV-17571,1850.00,USD,4410,Monthly service
+2026-07-12,V-1006,Fulton Packaging Co,INV-15509,4377.04,USD,2219,Payment for INV-15509
+2026-08-11,V-1006,Fulton Packaging Co,INV-19340,3963.47,USD,2219,Payment for INV-19340
+2026-09-10,V-1006,Fulton Packaging Co,INV-16273,4660.77,USD,2219,Payment for INV-16273
+2026-10-10,V-1006,Fulton Packaging Co,INV-16755,3853.82,USD,2219,Payment for INV-16755

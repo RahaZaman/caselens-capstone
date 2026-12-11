@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-11,V-1010,Juniper Print Works,INV-18991,1659.12,USD,4410,Payment for INV-18991
+2026-10-24,V-1004,Delta Facility Services,INV-16689,9800.00,USD,5562,Monthly service
+2026-08-10,V-1010,Juniper Print Works,INV-13668,2051.69,USD,4410,Payment for INV-13668
+2026-09-09,V-1010,Juniper Print Works,INV-19819,2073.58,USD,4410,Payment for INV-19819
+2026-10-09,V-1010,Juniper Print Works,INV-14849,1991.53,USD,4410,Payment for INV-14849
+2026-11-08,V-1010,Juniper Print Works,INV-16795,1881.11,USD,4410,Payment for INV-16795

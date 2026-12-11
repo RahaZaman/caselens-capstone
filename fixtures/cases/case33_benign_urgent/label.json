@@ -1,0 +1,9 @@
+{
+  "expected_risk": "no_action",
+  "key_findings": [],
+  "tags": [
+    "benign_urgent"
+  ],
+  "vendor_id": "V-1001",
+  "invoice_id": "INV-21088"
+}

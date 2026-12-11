@@ -1,0 +1,18 @@
+From: Acme Industrial Supply Billing <invoices@acme-industrial.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-20923 from Acme Industrial Supply
+Date: Fri, 27 Nov 2026 12:03:00 +0000
+Message-ID: <26b5572cd584b118@acme-industrial.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Good morning,
+
+Please find attached invoice INV-20923 for USD 20,192.55.
+
+Please note we have changed banks. Our new account ending in 5520 at Meridian Online Bank should be used for this and future payments.
+
+Kind regards,
+Billing Department
+Acme Industrial Supply

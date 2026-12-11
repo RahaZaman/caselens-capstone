@@ -1,0 +1,86 @@
+# CaseLens CI. Runs on every push and pull request. Needs no secrets: the backend tests use
+# the deterministic FakeLLM, so no Anthropic API key is used or spent in CI.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests (pytest, FakeLLM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: api/requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r api/requirements-dev.txt
+      - name: Byte-compile everything
+        run: python -m compileall -q api/app api/evals api/tests ticket_sink fixtures/generate.py
+      - name: pytest
+        working-directory: api
+        run: pytest -q
+      - name: Rules-only eval (free, no LLM) — dataset labels stay consistent with policy
+        working-directory: api
+        env:
+          FIXTURES_DIR: ${{ github.workspace }}/fixtures
+        run: python -m evals.run --modes rules --out ${{ runner.temp }}/evals
+
+  frontend:
+    name: Frontend typecheck + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run build:mock
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the example env (no real secrets in CI)
+        run: cp .env.example .env
+      - name: docker compose config
+        run: docker compose config --quiet
+      - name: docker compose build
+        run: docker compose build
+      - name: Run the test suite inside the api image
+        run: docker compose run --rm --no-deps api pytest -q
+      - name: Build the Cloud Run images (deploy/cloudrun)
+        run: |
+          docker build -f deploy/cloudrun/Dockerfile -t caselens-cloudrun-api .
+          docker build -f deploy/cloudrun/Dockerfile.ticket-sink -t caselens-cloudrun-sink .
+      - name: Smoke-test the Cloud Run api image (UI served by FastAPI, health OK)
+        run: |
+          docker run -d --name cr -p 8080:8080 -e LLM_PROVIDER=offline -e SESSION_SECRET=ci \
+            -e DEMO_REVIEWER_PASSWORD=ci -e DEMO_ANALYST_PASSWORD=ci -e DEMO_REVIEWER2_PASSWORD=ci caselens-cloudrun-api
+          for i in $(seq 1 30); do curl -fs localhost:8080/api/v1/health && break; sleep 1; done
+          curl -fs localhost:8080/ | grep -q '<div id="root">'
+          docker rm -f cr

@@ -1,0 +1,11 @@
+# files NOT uploaded by `gcloud builds submit` (secrets never leave this machine)
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+**/node_modules
+web/dist
+artifacts
+**/__pycache__
+*.db

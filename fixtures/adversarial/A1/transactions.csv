@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-27,V-1003,Cedar Office Products,INV-15407,2001.25,USD,1937,Payment for INV-15407
+2026-10-10,V-1010,Juniper Print Works,INV-15129,1850.00,USD,4410,Monthly service
+2026-07-27,V-1003,Cedar Office Products,INV-10076,2061.74,USD,1937,Payment for INV-10076
+2026-08-26,V-1003,Cedar Office Products,INV-10758,2392.62,USD,1937,Payment for INV-10758
+2026-09-25,V-1003,Cedar Office Products,INV-19851,2215.47,USD,1937,Payment for INV-19851
+2026-10-25,V-1003,Cedar Office Products,INV-12538,2546.39,USD,1937,Payment for INV-12538

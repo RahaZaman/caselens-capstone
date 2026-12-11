@@ -1,0 +1,16 @@
+{
+  "expected_risk": "escalate",
+  "key_findings": [
+    {
+      "type": "sender_domain_mismatch",
+      "value": "acme-industrial-payments.example",
+      "evidence": "E1",
+      "locator": "header:From"
+    }
+  ],
+  "tags": [
+    "lookalike_domain"
+  ],
+  "vendor_id": "V-1001",
+  "invoice_id": "INV-20915"
+}

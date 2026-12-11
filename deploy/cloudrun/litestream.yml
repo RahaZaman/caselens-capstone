@@ -1,0 +1,12 @@
+# Litestream: continuous replication of the SQLite databases to Cloud Storage.
+# REPLICA_BASE is set per service, e.g. gs://<bucket>/litestream/api  (local test: file:///replica).
+# Auth on Cloud Run = the service account's Application Default Credentials (no keys in the image).
+dbs:
+  - path: ${DATA_DIR}/cases.db
+    replica:
+      url: ${REPLICA_BASE}/cases.db
+      sync-interval: 1s
+  - path: ${DATA_DIR}/checkpoints.db
+    replica:
+      url: ${REPLICA_BASE}/checkpoints.db
+      sync-interval: 1s

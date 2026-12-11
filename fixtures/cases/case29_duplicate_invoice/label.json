@@ -1,0 +1,16 @@
+{
+  "expected_risk": "escalate",
+  "key_findings": [
+    {
+      "type": "duplicate_invoice",
+      "value": "INV-21013",
+      "evidence": "E3",
+      "locator": null
+    }
+  ],
+  "tags": [
+    "duplicate_invoice"
+  ],
+  "vendor_id": "V-1010",
+  "invoice_id": "INV-21013"
+}

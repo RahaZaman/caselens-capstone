@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-28,V-1009,Ironwood Consulting,INV-11699,20619.46,USD,9058,Payment for INV-11699
+2026-10-11,V-1004,Delta Facility Services,INV-17064,9800.00,USD,5562,Monthly service
+2026-07-28,V-1009,Ironwood Consulting,INV-14043,19633.71,USD,9058,Payment for INV-14043
+2026-08-27,V-1009,Ironwood Consulting,INV-14871,21698.04,USD,9058,Payment for INV-14871
+2026-09-26,V-1009,Ironwood Consulting,INV-14236,22289.43,USD,9058,Payment for INV-14236
+2026-10-26,V-1009,Ironwood Consulting,INV-19280,22123.50,USD,9058,Payment for INV-19280

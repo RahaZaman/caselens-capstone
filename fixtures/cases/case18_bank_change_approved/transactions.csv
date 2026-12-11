@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-24,V-1004,Delta Facility Services,INV-15605,10109.34,USD,5562,Payment for INV-15605
+2026-10-07,V-1006,Fulton Packaging Co,INV-13599,4100.00,USD,2219,Monthly service
+2026-07-24,V-1004,Delta Facility Services,INV-14704,10184.30,USD,5562,Payment for INV-14704
+2026-08-23,V-1004,Delta Facility Services,INV-12486,10895.72,USD,5562,Payment for INV-12486
+2026-09-22,V-1004,Delta Facility Services,INV-12687,10404.20,USD,5562,Payment for INV-12687
+2026-10-22,V-1004,Delta Facility Services,INV-12340,9357.47,USD,5562,Payment for INV-12340

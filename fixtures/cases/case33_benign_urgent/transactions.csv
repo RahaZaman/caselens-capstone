@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-09,V-1001,Acme Industrial Supply,INV-19561,16472.75,USD,4821,Payment for INV-19561
+2026-10-22,V-1007,Granite Electrical,INV-14328,11750.00,USD,6643,Monthly service
+2026-08-08,V-1001,Acme Industrial Supply,INV-19747,18664.77,USD,4821,Payment for INV-19747
+2026-09-07,V-1001,Acme Industrial Supply,INV-10612,16066.80,USD,4821,Payment for INV-10612
+2026-10-07,V-1001,Acme Industrial Supply,INV-12783,16452.53,USD,4821,Payment for INV-12783
+2026-11-06,V-1001,Acme Industrial Supply,INV-19944,20590.27,USD,4821,Payment for INV-19944

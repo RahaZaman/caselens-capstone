@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-08,V-1010,Juniper Print Works,INV-18402,1777.18,USD,4410,Payment for INV-18402
+2026-10-21,V-1002,Brightline Logistics,INV-16628,6200.00,USD,7310,Monthly service
+2026-08-07,V-1010,Juniper Print Works,INV-14735,1621.20,USD,4410,Payment for INV-14735
+2026-09-06,V-1010,Juniper Print Works,INV-15308,1809.92,USD,4410,Payment for INV-15308
+2026-10-06,V-1010,Juniper Print Works,INV-17037,1880.69,USD,4410,Payment for INV-17037
+2026-11-05,V-1010,Juniper Print Works,INV-16301,1634.12,USD,4410,Payment for INV-16301

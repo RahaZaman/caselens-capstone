@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-19,V-1008,Harbor Cleaning Group,INV-10348,3785.28,USD,3175,Payment for INV-10348
+2026-10-02,V-1002,Brightline Logistics,INV-17632,6200.00,USD,7310,Monthly service
+2026-07-19,V-1008,Harbor Cleaning Group,INV-16903,3710.23,USD,3175,Payment for INV-16903
+2026-08-18,V-1008,Harbor Cleaning Group,INV-15508,3330.49,USD,3175,Payment for INV-15508
+2026-09-17,V-1008,Harbor Cleaning Group,INV-17698,2991.01,USD,3175,Payment for INV-17698
+2026-10-17,V-1008,Harbor Cleaning Group,INV-11682,3279.71,USD,3175,Payment for INV-11682

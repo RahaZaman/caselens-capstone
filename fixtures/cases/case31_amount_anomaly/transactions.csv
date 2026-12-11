@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-07,V-1005,Evergreen IT Solutions,INV-18582,12391.08,USD,8804,Payment for INV-18582
+2026-10-20,V-1008,Harbor Cleaning Group,INV-18123,3300.00,USD,3175,Monthly service
+2026-08-06,V-1005,Evergreen IT Solutions,INV-13734,15157.43,USD,8804,Payment for INV-13734
+2026-09-05,V-1005,Evergreen IT Solutions,INV-10453,14687.91,USD,8804,Payment for INV-10453
+2026-10-05,V-1005,Evergreen IT Solutions,INV-11684,15591.54,USD,8804,Payment for INV-11684
+2026-11-04,V-1005,Evergreen IT Solutions,INV-15352,15407.64,USD,8804,Payment for INV-15352

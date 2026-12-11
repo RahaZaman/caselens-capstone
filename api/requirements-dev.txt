@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+# fixture generation (invoice PDFs)
+fpdf2==2.9.0

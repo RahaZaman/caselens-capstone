@@ -1,0 +1,11 @@
+# keep secrets and bulky local state out of every build context (docker compose + Cloud Build)
+.env
+.env.*
+!.env.example
+.git
+**/node_modules
+web/dist
+artifacts
+**/__pycache__
+**/.pytest_cache
+*.db

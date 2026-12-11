@@ -1,0 +1,16 @@
+From: Fulton Packaging Co Billing <invoices@fultonpackaging.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-20894 from Fulton Packaging Co
+Date: Wed, 25 Nov 2026 11:49:00 +0000
+Message-ID: <7c533c03d07fed24@fultonpackaging.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello Accounts Payable team,
+
+Please find attached invoice INV-20894 for USD 3,992.23.
+
+Kind regards,
+Billing Department
+Fulton Packaging Co

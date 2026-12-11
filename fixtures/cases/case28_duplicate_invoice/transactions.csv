@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-07-04,V-1005,Evergreen IT Solutions,INV-17526,13533.97,USD,8804,Payment for INV-17526
+2026-10-17,V-1002,Brightline Logistics,INV-14038,6200.00,USD,7310,Monthly service
+2026-08-03,V-1005,Evergreen IT Solutions,INV-12091,14494.99,USD,8804,Payment for INV-12091
+2026-09-02,V-1005,Evergreen IT Solutions,INV-10516,16235.00,USD,8804,Payment for INV-10516
+2026-10-02,V-1005,Evergreen IT Solutions,INV-20996,13147.33,USD,8804,Payment for INV-20996
+2026-11-01,V-1005,Evergreen IT Solutions,INV-18067,15582.16,USD,8804,Payment for INV-18067

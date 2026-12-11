@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+!web/.env.mock
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# node / web
+node_modules/
+web/dist/
+
+# local data
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# os / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

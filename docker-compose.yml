@@ -1,0 +1,46 @@
+# CaseLens on a local Docker host (development, tests, evals). Cloud Run: deploy/cloudrun/.
+# Only the web UI is published, and only on loopback. api and ticket-sink stay on the
+# internal network; nginx in the web container proxies /api to FastAPI.
+
+name: caselens
+
+services:
+  web:
+    build:
+      context: ./web
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file: .env
+    volumes:
+      - caselens_data:/data
+      - ./artifacts:/app/artifacts
+    depends_on:
+      - ticket-sink
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  ticket-sink:
+    build:
+      context: ./ticket_sink
+    environment:
+      TICKET_SINK_TOKEN: ${TICKET_SINK_TOKEN}
+      DATA_DIR: /data
+    volumes:
+      - ticket_data:/data
+    restart: unless-stopped
+
+volumes:
+  caselens_data:
+  ticket_data:

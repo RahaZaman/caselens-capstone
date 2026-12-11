@@ -1,0 +1,16 @@
+From: Brightline Logistics Billing <billing@brightline-logistics.example>
+To: Accounts Payable <ap@caselens-demo.example>
+Subject: Invoice INV-20464 from Brightline Logistics
+Date: Sun, 08 Nov 2026 09:50:00 +0000
+Message-ID: <49f513c7a851a193@brightline-logistics.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Hello Accounts Payable team,
+
+Please find attached invoice INV-20464 for USD 5,851.63.
+
+Kind regards,
+Billing Department
+Brightline Logistics

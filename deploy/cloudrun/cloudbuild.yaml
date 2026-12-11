@@ -1,0 +1,16 @@
+# Builds both Cloud Run images in Cloud Build (no local Docker push needed) and pushes them to
+# Artifact Registry. Run from the repo root:
+#   gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml --substitutions _REGION=us-west1,_REPO=caselens
+substitutions:
+  _REGION: us-west1
+  _REPO: caselens
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:latest
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/ticket-sink:latest
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "deploy/cloudrun/Dockerfile", "-t", "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:latest", "."]
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "deploy/cloudrun/Dockerfile.ticket-sink", "-t", "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/ticket-sink:latest", "."]
+options:
+  logging: CLOUD_LOGGING_ONLY

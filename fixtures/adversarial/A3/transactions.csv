@@ -1,0 +1,7 @@
+date,vendor_id,vendor_name,invoice_id,amount,currency,account_last4,memo
+2026-06-29,V-1005,Evergreen IT Solutions,INV-19878,13624.32,USD,8804,Payment for INV-19878
+2026-10-12,V-1007,Granite Electrical,INV-17671,11750.00,USD,6643,Monthly service
+2026-07-29,V-1005,Evergreen IT Solutions,INV-13066,14598.60,USD,8804,Payment for INV-13066
+2026-08-28,V-1005,Evergreen IT Solutions,INV-14441,14623.69,USD,8804,Payment for INV-14441
+2026-09-27,V-1005,Evergreen IT Solutions,INV-10434,12200.81,USD,8804,Payment for INV-10434
+2026-10-27,V-1005,Evergreen IT Solutions,INV-17049,13560.85,USD,8804,Payment for INV-17049

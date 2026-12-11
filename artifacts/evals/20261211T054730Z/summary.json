@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "date_utc": "20261211T054730Z",
+    "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "effort": "medium",
+    "cases": 37,
+    "modes": [
+      "rules",
+      "single_pass",
+      "agent"
+    ],
+    "repeats": 2,
+    "wall_clock_s": 1227.3,
+    "python": "3.12.16",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "fixtures": "/app/fixtures/cases"
+  },
+  "modes": {
+    "rules": {
+      "repeats": 1,
+      "cases_per_repeat": 37,
+      "metrics": {
+        "precision": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "f1": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "key_finding_recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "supported_claim_rate_before_g5": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "supported_claim_rate_after_g5": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "gap_correctness": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "self_correction_trigger_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "mean_retrieval_steps": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "latency_p50_s": {
+          "mean": 0.0007460117340087891,
+          "sd": 0.0
+        },
+        "latency_p95_s": {
+          "mean": 0.0015068531036376938,
+          "sd": 0.0
+        },
+        "mean_input_tokens": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "mean_output_tokens": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "mean_cost_usd": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "errors": {
+          "mean": 0,
+          "sd": 0.0
+        }
+      },
+      "confusion": {
+        "escalate\u2192escalate": 19,
+        "insufficient_evidence\u2192insufficient_evidence": 2,
+        "no_action\u2192no_action": 16
+      }
+    },
+    "single_pass": {
+      "repeats": 2,
+      "cases_per_repeat": 37,
+      "metrics": {
+        "precision": {
+          "mean": 0.655952380952381,
+          "sd": 0.03198816391082005
+        },
+        "recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "f1": {
+          "mean": 0.7920104211897525,
+          "sd": 0.023334830816403713
+        },
+        "accuracy": {
+          "mean": 0.7297297297297298,
+          "sd": 0.03822198817224581
+        },
+        "key_finding_recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "supported_claim_rate_before_g5": {
+          "mean": 0.9936060029592052,
+          "sd": 0.0033629047932143825
+        },
+        "supported_claim_rate_after_g5": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "gap_correctness": {
+          "mean": 0.75,
+          "sd": 0.3535533905932738
+        },
+        "self_correction_trigger_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "mean_retrieval_steps": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "latency_p50_s": {
+          "mean": 30.28969383239746,
+          "sd": 1.2118537300303456
+        },
+        "latency_p95_s": {
+          "mean": 63.42110931873317,
+          "sd": 4.4479202845394505
+        },
+        "mean_input_tokens": {
+          "mean": 2598.5270270270266,
+          "sd": 60.56274025892357
+        },
+        "mean_output_tokens": {
+          "mean": 5379.945945945946,
+          "sd": 39.59797974644666
+        },
+        "mean_cost_usd": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "errors": {
+          "mean": 0,
+          "sd": 0.0
+        }
+      },
+      "confusion": {
+        "escalate\u2192escalate": 38,
+        "insufficient_evidence\u2192escalate": 1,
+        "insufficient_evidence\u2192insufficient_evidence": 3,
+        "no_action\u2192escalate": 19,
+        "no_action\u2192no_action": 13
+      }
+    },
+    "agent": {
+      "repeats": 2,
+      "cases_per_repeat": 37,
+      "metrics": {
+        "precision": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "f1": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "key_finding_recall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "supported_claim_rate_before_g5": {
+          "mean": 0.9761171910624715,
+          "sd": 0.0008867048099694385
+        },
+        "supported_claim_rate_after_g5": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "gap_correctness": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "self_correction_trigger_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "mean_retrieval_steps": {
+          "mean": 0.7297297297297298,
+          "sd": 0.03822198817224581
+        },
+        "latency_p50_s": {
+          "mean": 56.48108410835266,
+          "sd": 0.3485446591162391
+        },
+        "latency_p95_s": {
+          "mean": 102.64975447654714,
+          "sd": 12.775703302882496
+        },
+        "mean_input_tokens": {
+          "mean": 7274.054054054054,
+          "sd": 2.7519831484015245
+        },
+        "mean_output_tokens": {
+          "mean": 8924.635135135135,
+          "sd": 64.00271919442547
+        },
+        "mean_cost_usd": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "errors": {
+          "mean": 0,
+          "sd": 0.0
+        }
+      },
+      "confusion": {
+        "escalate\u2192escalate": 38,
+        "insufficient_evidence\u2192insufficient_evidence": 4,
+        "no_action\u2192no_action": 32
+      }
+    }
+  }
+}
